@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity 1: C/C++ Development Environment Setup | Submission Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card-bg: #131c31;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-green: #10b981;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 2.5rem 1.5rem;
+    }
+    .container { max-width: 950px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      display: inline-block;
+      margin-right: 0.5rem;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+    .badge-blue { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #fff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; }
+    .meta-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 1rem 1.25rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .meta-item .label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+    .meta-item .value { font-weight: 600; color: #fff; font-size: 0.95rem; }
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title span { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: rgba(15, 23, 42, 0.6); color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; }
+    code { font-family: var(--font-mono); color: var(--accent); background: rgba(56, 189, 248, 0.1); padding: 0.1rem 0.4rem; border-radius: 0.25rem; }
+    pre {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      overflow-x: auto;
+      color: #e2e8f0;
+      margin: 1rem 0;
+    }
+    .qa-box {
+      background: rgba(15, 23, 42, 0.5);
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin-bottom: 1.25rem;
+    }
+    .qa-title { font-weight: 700; color: #fff; margin-bottom: 0.4rem; }
+    .qa-desc { font-size: 0.95rem; color: #cbd5e1; }
+    .print-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--accent);
+      color: #090d16;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.5);
+      transition: all 0.2s;
+    }
+    .print-btn:hover { background: #7dd3fc; }
+    @media print {
+      body { background: white; color: black; padding: 0; }
+      .section, header, .meta-box, .qa-box, pre { background: white; color: black; border-color: #ddd; }
+      h1, .section-title { color: black !important; -webkit-text-fill-color: black !important; }
+      .print-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge badge-blue">Activity 1 Submission</div>
+      <div class="badge badge-green">Portfolio Building B25CS0311</div>
+      <h1>C/C++ Development Environment Setup & Verification</h1>
+      <p class="subtitle">VS Code Configuration, Microsoft C/C++ Extension, MinGW GCC Compiler & Hello World</p>
+      <div class="meta-box">
+        <div class="meta-item"><div class="label">Student Name</div><div class="value">Abhishek Maurya</div></div>
+        <div class="meta-item"><div class="label">SRN</div><div class="value">R25EJ004 (CSIT - 3rd Sem)</div></div>
+        <div class="meta-item"><div class="label">Institution</div><div class="value">REVA University, Bengaluru</div></div>
+        <div class="meta-item"><div class="label">Compiler Toolchain</div><div class="value">MinGW GCC 6.3.0 on PATH</div></div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: VERIFIED TOOLCHAIN -->
+    <div class="section">
+      <div class="section-title"><span>01.</span> Toolchain Specifications & Path Setup</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Installed Tool</th>
+            <th>Version / Path</th>
+            <th>Verification Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>IDE</strong></td>
+            <td>Visual Studio Code</td>
+            <td>1.93+ (Windows 64-bit)</td>
+            <td>✅ Fully Configured</td>
+          </tr>
+          <tr>
+            <td><strong>Extension</strong></td>
+            <td>Microsoft C/C++ Extension</td>
+            <td><code>ms-vscode.cpptools</code></td>
+            <td>✅ IntelliSense Active</td>
+          </tr>
+          <tr>
+            <td><strong>Compiler</strong></td>
+            <td>GCC / G++ Toolchain</td>
+            <td><code>MinGW.org GCC-6.3.0-1</code></td>
+            <td>✅ Registered on PATH</td>
+          </tr>
+          <tr>
+            <td><strong>Environment Variable</strong></td>
+            <td>System / User PATH</td>
+            <td><code>C:\MinGW\bin</code></td>
+            <td>✅ Persistent Global Access</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2: SOURCE CODE & TERMINAL -->
+    <div class="section">
+      <div class="section-title"><span>02.</span> Source Code & Terminal Execution</div>
+      <p style="color: var(--text-muted);">Source Code in <code>hello.c</code>:</p>
+      <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("==================================================\n");
+    printf("  Hello, World!\n");
+    printf("  Student: Abhishek Maurya (SRN: R25EJ004)\n");
+    printf("  Course: Portfolio Building (B25CS0311)\n");
+    printf("  Environment: VS Code + MinGW-w64 GCC Toolchain\n");
+    printf("==================================================\n");
+    return 0;
+}</code></pre>
+
+      <p style="color: var(--text-muted); margin-top: 1.5rem;">Terminal Execution Log:</p>
+      <pre><code>PS C:\Users\Abhilasha Maurya\Documents\GitHub\hello-world-c-abhishek> gcc hello.c -o hello.exe
+PS C:\Users\Abhilasha Maurya\Documents\GitHub\hello-world-c-abhishek> .\hello.exe
+==================================================
+  Hello, World!
+  Student: Abhishek Maurya (SRN: R25EJ004)
+  Course: Portfolio Building (B25CS0311)
+  Environment: VS Code + MinGW-w64 GCC Toolchain
+==================================================</code></pre>
+    </div>
+
+    <!-- SECTION 3: VIVA QUESTIONS -->
+    <div class="section">
+      <div class="section-title"><span>03.</span> Reflection & Viva Questions</div>
+
+      <div class="qa-box">
+        <div class="qa-title">1. What is the difference between an editor (VS Code) and a compiler (GCC)?</div>
+        <div class="qa-desc">
+          An editor is a software interface for human authoring, syntax highlighting, and text manipulation. A compiler is a translation pipeline that parses high-level language source text, optimizes it, and emits native CPU machine instructions in a portable executable format. Both are necessary because an editor cannot produce executables alone, and a compiler provides no user authoring interface.
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-title">2. What does the PATH environment variable do?</div>
+        <div class="qa-desc">
+          The <code>PATH</code> variable contains an ordered delimiter-separated list of folders that the operating system searches when a command executable name is issued in the terminal. Without <code>C:\MinGW\bin</code> in PATH, running <code>gcc</code> fails because the shell does not know where the binary resides on disk.
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-title">3. What is the purpose of the C/C++ extension in VS Code?</div>
+        <div class="qa-desc">
+          It provides real-time language server protocol (LSP) telemetry: syntax checking, header file parsing, type auto-completion, parameter hints, and graphical GDB debugger bindings directly within the editor before code is compiled.
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-title">4. What was the single most common setup error and how was it fixed?</div>
+        <div class="qa-desc">
+          Running <code>gcc</code> in an existing terminal window immediately after modifying PATH in Windows settings. Environment variables are loaded into a process only at process creation time; the fix was completely relaunching VS Code to inherit the updated system environment token.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: RUBRIC -->
+    <div class="section">
+      <div class="section-title"><span>04.</span> Faculty Evaluation Rubric Self-Assessment</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Max Marks</th>
+            <th>Self-Score</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VS Code + C/C++ Extension installed and verified</td>
+            <td>1</td>
+            <td><strong>1 / 1</strong></td>
+            <td>Configuration confirmed in <code>.vscode/c_cpp_properties.json</code></td>
+          </tr>
+          <tr>
+            <td>GCC/MinGW installed and PATH configured (gcc --version works)</td>
+            <td>1</td>
+            <td><strong>1 / 1</strong></td>
+            <td><code>gcc --version</code> verified (MinGW 6.3.0)</td>
+          </tr>
+          <tr>
+            <td>hello.c written, compiled, and executed correctly</td>
+            <td>1</td>
+            <td><strong>1 / 1</strong></td>
+            <td>Terminal compilation verified with complete student output</td>
+          </tr>
+          <tr style="font-weight: 700; background: rgba(56, 189, 248, 0.1);">
+            <td>TOTAL MARKS</td>
+            <td>3</td>
+            <td><strong>3 / 3</strong></td>
+            <td>Grade: 100% (Outstanding)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+</body>
+</html>
